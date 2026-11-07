@@ -4,10 +4,12 @@
 // Los cambios se guardan en sessionStorage para mantener el estado durante la sesion.
 
 (function () {
+    const deletedItemsKey = 'medilab_deleted_items';
+
     // 1. Restaurar estado de filas eliminadas desde sessionStorage al cargar la pagina
     function applyDeletedRows() {
         try {
-            const deletedIds = JSON.parse(sessionStorage.getItem('medilab_deleted_items') || '[]');
+            const deletedIds = JSON.parse(sessionStorage.getItem(deletedItemsKey) || '[]');
             if (deletedIds.length > 0) {
                 deletedIds.forEach(id => {
                     const row = document.querySelector('tr[data-item-id="' + id + '"]') ||
@@ -42,10 +44,10 @@
             await new Promise(r => setTimeout(r, 150));
 
             if (itemId) {
-                const currentDeleted = JSON.parse(sessionStorage.getItem('medilab_deleted_items') || '[]');
+                const currentDeleted = JSON.parse(sessionStorage.getItem(deletedItemsKey) || '[]');
                 if (!currentDeleted.includes(itemId)) {
                     currentDeleted.push(itemId);
-                    sessionStorage.setItem('medilab_deleted_items', JSON.stringify(currentDeleted));
+                    sessionStorage.setItem(deletedItemsKey, JSON.stringify(currentDeleted));
                 }
             }
 
@@ -118,7 +120,7 @@
 
     // Funcion global para reiniciar datos en la prueba
     window.restablecerDatosPrueba = function () {
-        sessionStorage.removeItem('medilab_deleted_items');
+        sessionStorage.removeItem(deletedItemsKey);
         window.location.reload();
     };
 })();
