@@ -19,6 +19,10 @@ templates.iml
 # Secciones en desarrollo
 paginaproducto/
 paginaweb/
+mock_pages/
+medilab_erp/pages/cliente-data-manager.js
+medilab_erp/pages/README.md
+docs/
 
 # Archivos del MVP
 medilab_erp/referencias/
