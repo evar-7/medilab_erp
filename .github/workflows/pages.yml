@@ -27,4 +27,4 @@ jobs:
         with:
           path: medilab_erp
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
