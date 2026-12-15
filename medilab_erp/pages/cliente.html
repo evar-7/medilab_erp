@@ -57,6 +57,10 @@
                 </nav>
             </div>
             <div class="client-top-bar-actions">
+                <button type="button" id="btn-toggle-demo-suite" class="btn-demo-suite" onclick="toggleDemoSuite()" title="Activar los módulos de automatización directamente sin instalar Tampermonkey">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Activar Suite Demo</span>
+                </button>
                 <button type="button" class="btn-reset-demo" onclick="restablecerDatosPrueba()" title="Restablecer los registros de llamadas iniciales para repetir la demostración">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="1 4 1 10 7 10"></polyline>
@@ -442,5 +446,6 @@
         console.log('Cliente: JOSÉ RAMÍREZ A. (ID: 174546)');
     });
 </script>
+<script src="../scripts/demo-loader.js"></script>
 </body>
 </html>
