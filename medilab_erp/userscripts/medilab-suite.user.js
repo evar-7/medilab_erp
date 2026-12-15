@@ -10,7 +10,7 @@
 // @downloadURL  https://evar-7.github.io/medilab_erp/userscripts/medilab-suite.user.js
 // @updateURL    https://evar-7.github.io/medilab_erp/userscripts/medilab-suite.user.js
 // @require      https://cdn.jsdelivr.net/npm/darkreader@4/darkreader.min.js
-// @require      https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.min.js
+// @require      https://cdn.jsdelivr.net/npm/driver.js@1.3.9/dist/driver.min.js
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
@@ -1513,15 +1513,20 @@
         if (tutorialVisto) return;
 
         // Esperar a que driver.js esté disponible y el panel esté en el DOM
+        let intentos = 0;
         const checkDriver = setInterval(() => {
-            if (window.driver && typeof window.driver === 'function' && document.getElementById('tm-panel-grid-contenedor')) {
+            intentos++;
+            const panelExiste = document.getElementById('tm-panel-grid-contenedor');
+            const driverExiste = window.driver && window.driver.Driver;
+            
+            if (panelExiste && driverExiste) {
                 clearInterval(checkDriver);
                 setTimeout(() => mostrarTutorial(), 1000);
+            } else if (intentos > 50) {
+                clearInterval(checkDriver);
+                console.warn('[Tutorial] No se pudo inicializar driver.js después de 5 segundos');
             }
         }, 100);
-
-        // Timeout de seguridad (5 segundos)
-        setTimeout(() => clearInterval(checkDriver), 5000);
     }
 
     function mostrarTutorial() {
@@ -1600,7 +1605,7 @@
         ];
 
         try {
-            const driverObj = window.driver({
+            const driverObj = new window.driver.Driver({
                 showProgress: true,
                 progressText: 'Paso {{current}} de {{total}}',
                 allowClose: true,
@@ -1615,6 +1620,7 @@
             });
         } catch (err) {
             console.error('Error al inicializar driver.js:', err);
+            console.log('window.driver:', window.driver);
         }
     }
 
