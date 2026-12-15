@@ -1333,14 +1333,14 @@
                 cursor: pointer;
             }
 
-            #tm-panel-grid-contenedor.modo-compacto button:not(#btn-tm-configuracion) {
+            #tm-panel-grid-contenedor.modo-compacto > button:not(#btn-tm-configuracion) {
                 box-sizing: border-box !important;
                 width: 44px !important;
                 height: 44px !important;
                 min-width: 44px !important;
                 padding: 0 !important;
             }
-            #tm-panel-grid-contenedor.modo-compacto button:not(#btn-tm-configuracion) span {
+            #tm-panel-grid-contenedor.modo-compacto > button:not(#btn-tm-configuracion) span {
                 display: none !important;
             }
 
@@ -1517,7 +1517,7 @@
         const checkDriver = setInterval(() => {
             intentos++;
             const panelExiste = document.getElementById('tm-panel-grid-contenedor');
-            const driverExiste = window.driver && window.driver.Driver;
+            const driverExiste = window.driver !== undefined;
             
             if (panelExiste && driverExiste) {
                 clearInterval(checkDriver);
@@ -1605,7 +1605,7 @@
         ];
 
         try {
-            const driverObj = new window.driver.Driver({
+            const driverObj = new window.driver({
                 showProgress: true,
                 progressText: 'Paso {{current}} de {{total}}',
                 allowClose: true,
@@ -1621,6 +1621,7 @@
         } catch (err) {
             console.error('Error al inicializar driver.js:', err);
             console.log('window.driver:', window.driver);
+            console.log('typeof window.driver:', typeof window.driver);
         }
     }
 
