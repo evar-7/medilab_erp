@@ -1,99 +1,116 @@
-# MediLab ERP - Entorno de Demostración y Simulación de Automatización
+# MediLab ERP - Sandbox de Pruebas y Simulación de Automatización
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)
-![Uvicorn](https://img.shields.io/badge/Uvicorn-ASGI-green)
+![HTML5](https://img.shields.io/badge/HTML5-Static_Frontend-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
-![Chrome Extension](https://img.shields.io/badge/Chrome_Extension-Manifest_V3-red?logo=googlechrome&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Static_Deploy-222222?logo=githubpages&logoColor=white)
+![Chrome Extension](https://img.shields.io/badge/Chrome_Extension-Manifest_V3-4285F4?logo=googlechrome&logoColor=white)
 
-Entorno de demostración interactivo y servidor de pruebas para la extensión de navegador corporativa **Lab Suite** (Borrado por Lotes Adaptativo y Modo Oscuro). 
-
-Este proyecto recrea fielmente la interfaz del ERP médico **MediLab** junto a un backend ligero en **FastAPI** para simular la persistencia y latencia de base de datos sin requerir acceso a servidores de producción.
-
----
-
-## - Problema y Solución
-
-* **El Problema:** En el ERP original, cancelar o eliminar líneas de exámenes de laboratorio requiere interactuar manualmente fila por fila, aceptando confirmaciones modales individuales. Esto genera cuellos de botella operativos y riesgo de bloqueo por límite de peticiones (*Rate Limiting* / HTTP 429) si se automatiza agresivamente.
-* **La Solución:** La extensión inyecta casillas de selección masiva en la tabla original y ejecuta un pipeline de borrado por lotes adaptativo:
-  * **Concurrencia controlada:** Procesa las peticiones en bloques de 2 en 2.
-  * **Delays adaptativos:** Ajusta dinámicamente el tiempo de espera entre lotes según el tiempo de respuesta del servidor (prevención activa contra errores 429).
-  * **Persistencia reactiva:** Sincroniza la vista con el servidor mediante recarga automática del estado de la orden.
+Entorno **sandbox 100% estático** diseñado para probar scripts y la extensión de navegador corporativa (**Lab Suite**) sobre la interfaz del ERP médico **MediLab**, sin necesidad de backend ni acceso a servidores de producción.
 
 ---
 
-## - Características de esta Demo
+## Propósito del Sandbox
 
-1. **Réplica Visual del ERP:** Maquetación exacta de una orden de servicio con 15 líneas de pruebas clínicas (código, descripción, precios, IVA y acciones).
-2. **Backend Mock Reactivo (`FastAPI`):**
-   * Endpoint `POST /orders/{order_id}/order_items/{item_id}` que simula latencia de red (120 ms) y respuesta `200 OK`.
-   * **Renderizado Dinámico:** Simula la base de datos en memoria; al ejecutarse `window.location.reload()`, las filas eliminadas permanecen borradas y el contador de líneas se actualiza automáticamente.
-   * **Cabeceras Anti-Caché:** Middleware integrado para ver cambios en CSS/JS de forma inmediata en desarrollo.
-3. **Botón de Restablecimiento Inmediato:** Permite pulsar *"Reiniciar datos de prueba"* para limpiar la memoria y volver a disponer de las 15 filas originales al instante.
+Este repositorio simula dos flujos clave del ERP real para validar automatizaciones frontend de forma segura y repetible:
+
+1. **Orden de Servicio (`index.html`):**
+   * Réplica de la orden `#1788543` (`Presupuesto`, `Sucursal #1`) para el paciente **JOSÉ RAMÍREZ A.** (`ID: 174546`) con **15 líneas** de pruebas clínicas (`₡ 242,484.32`).
+   * Simulación de borrado individual y por lotes mediante `scripts/mock_server.js`: intercepta `fetch` sobre `/order_items/{item_id}` con latencia simulada (~150 ms) y persiste las filas eliminadas en `sessionStorage`.
+   * **Modal flotante de cliente:** botón *"Ver datos del cliente"* en el resumen de la orden que despliega la ficha completa en tabla sin salir de `index.html`, con enlace directo a la vista del cliente.
+   * Botón **Reiniciar datos de prueba** para restaurar las 15 líneas al instante.
+
+2. **Detalle del Cliente y Registros de Llamadas (`pages/cliente.html`):**
+   * Ficha completa del cliente **JOSÉ RAMÍREZ A.** (`ID: 174546`) sincronizada con los datos de `index.html`.
+   * **Registros de Llamadas** como pestaña principal activa por defecto, con CRUD completo (**Crear, Ver, Editar y Eliminar**) gestionado en `pages/llamadas-manager.js` y persistido en `localStorage` (`medilab_cliente_llamadas_174546`).
+   * Pestaña **Órdenes** con la orden `#1788543` y acceso directo de vuelta a `index.html`.
+   * Botón **Reiniciar datos de prueba** para restaurar los registros iniciales de llamadas en cualquier momento.
 
 ---
 
-## 📁 Estructura del Repositorio
+## Estructura del Repositorio
 
 ```text
-├── medilab_erp/         # Frontend estático de la orden del ERP
-│   ├── fonts/               # Tipografías corporativas
-│   ├── images/              # Logotipos e íconos SVG
-│   ├── scripts/             # Contiene el script mock_server.js (borrado de filas individual y botón "Reiniciar datos de prueba")
-│   ├── index.html           # Plantilla interactiva de la orden
-│   ├── styles.css           # Estilos de la demo
-│   └── stylesheet.css       # Estilos base del ERP
-├── server.py                # Servidor FastAPI (Mock API + Servidor Estático)
-├── requirements.txt         # Dependencias Python
-└── README.md                # Documentación del proyecto
+├── .github/workflows/
+│   └── pages.yml                 # Despliegue automático en GitHub Pages desde medilab_erp/
+├── medilab_erp/                  # Aplicación principal del sandbox
+│   ├── index.html                # Orden de servicio (#1788543) + modal de datos del cliente
+│   ├── styles.css                # Estilos unificados para index.html y pages/cliente.html
+│   ├── stylesheet.css            # Estilos base del ERP
+│   ├── fonts/                    # Tipografías locales
+│   ├── images/                   # Favicon e ícono corporativo (2.ico, 3.svg)
+│   ├── scripts/
+│   │   └── mock_server.js        # Simulación de DELETE /order_items/* con sessionStorage
+│   └── pages/
+│       ├── cliente.html          # Ficha del cliente + CRUD de llamadas + pestaña de órdenes
+│       └── llamadas-manager.js   # Lógica CRUD de llamadas con persistencia en localStorage
+└── README.md
 ```
 
 ---
 
-## 📡 Endpoints de la API Mock
+## Simulación y Persistencia Local
 
-| Método | Ruta | Descripción |
-| :--- | :--- | :--- |
-| `GET` | `/` | Entrega el HTML de la demo con las filas activas en memoria. |
-| `POST` | `/orders/{order_id}/order_items/{item_id}` | Registra la eliminación de un ítem y devuelve `200 OK`. |
-| `POST` | `/api/reset` | Limpia la lista de eliminados y restaura las 15 filas. |
-| `GET` | `/api/deleted-items` | Retorna los IDs de las filas eliminadas en la sesión actual. |
-
----
-
-## 🛠️ Instalación y Ejecución Local
-
-### 1. Clonar el Repositorio
-```bash
-git clone https://github.com/TU-USUARIO/templates.git
-cd templates
-```
-
-### 2. Crear y Activar Entorno Virtual
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# Linux / macOS
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Instalar Dependencias
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Iniciar el Servidor
-```bash
-python server.py
-```
-
-El servidor quedará disponible en: **`http://localhost:8000`**
+| Módulo | Script | Almacenamiento | Comportamiento simulado |
+| :--- | :--- | :--- | :--- |
+| **Orden / Pruebas** | `scripts/mock_server.js` | `sessionStorage` (`medilab_deleted_items`) | Intercepta peticiones a `/order_items/{id}` (150 ms de latencia), elimina filas y actualiza el contador `15 LÍNEAS`. |
+| **Registros de Llamadas** | `pages/llamadas-manager.js` | `localStorage` (`medilab_cliente_llamadas_174546`) | CRUD completo en cliente con modales de creación, detalle y edición, validación de campos y notificaciones toast. |
+| **Reinicio de Sandbox** | `restablecerDatosPrueba()` | `sessionStorage` / `localStorage` | Disponible en ambas páginas para volver al estado inicial sin limpiar caché manualmente. |
 
 ---
 
-## 📄 Licencia
+## Acceso Online
 
-Este proyecto fue desarrollado con fines demostrativos y de portafolio para evidenciar técnicas de automatización frontend, extensiones de navegador y simulación de microservicios con FastAPI.
+La aplicación está desplegada en GitHub Pages y disponible en:
+
+**→ [https://evar-7.github.io/medilab_erp/](https://evar-7.github.io/medilab_erp/)**
+
+---
+
+## Ejecución Local
+
+### Opción 1: Directamente en el navegador
+Abre `medilab_erp/index.html` en tu navegador.
+
+### Opción 2: Con servidor local
+
+#### Requisitos previos
+
+**Python 3.6+:**
+```bash
+# Verifica la instalación
+python --version
+```
+
+**Node.js 14+ y npm:**
+```bash
+# Verifica la instalación
+node --version
+npm --version
+```
+
+#### Levanta el servidor
+
+**Con Python:**
+```bash
+python -m http.server 8000 --directory medilab_erp
+```
+
+**Con Node.js (npx):**
+```bash
+npx serve medilab_erp
+```
+
+Luego accede a **`http://localhost:8000`** (o **`http://localhost:8000/pages/cliente.html`** para la página de cliente).
+
+---
+
+## Despliegue
+
+El flujo de GitHub Actions en `.github/workflows/pages.yml` publica automáticamente el contenido de `medilab_erp/` en **GitHub Pages** en cada `push` a `main`.
+
+---
+
+## Licencia
+
+Proyecto desarrollado como entorno de pruebas y demostración para automatización frontend y extensiones de navegador.
