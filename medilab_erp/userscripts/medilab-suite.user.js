@@ -10,6 +10,7 @@
 // @downloadURL  https://evar-7.github.io/medilab_erp/userscripts/medilab-suite.user.js
 // @updateURL    https://evar-7.github.io/medilab_erp/userscripts/medilab-suite.user.js
 // @require      https://cdn.jsdelivr.net/npm/darkreader@4/darkreader.min.js
+// @require      https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.min.js
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
@@ -1457,6 +1458,20 @@
         labelCompacto.appendChild(document.createTextNode('Modo compacto (solo íconos)'));
         menuConfig.appendChild(labelCompacto);
 
+        const separadorTutorial = document.createElement('hr');
+        separadorTutorial.style.cssText = 'border:none; border-top:1px solid #e2e8f0; margin:8px 0;';
+        menuConfig.appendChild(separadorTutorial);
+
+        const btnReiniciarTutorial = document.createElement('button');
+        btnReiniciarTutorial.type = 'button';
+        btnReiniciarTutorial.textContent = '📖 Ver Tutorial';
+        btnReiniciarTutorial.style.cssText = 'width:100%; background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; border-radius:5px; padding:6px 8px; cursor:pointer; font-size:12px; font-weight:600; margin-top:6px;';
+        btnReiniciarTutorial.addEventListener('click', () => {
+            menuConfig.style.display = 'none';
+            reiniciarTutorial();
+        });
+        menuConfig.appendChild(btnReiniciarTutorial);
+
         btnConfig.addEventListener('click', (e) => {
             e.stopPropagation();
             menuConfig.style.display = menuConfig.style.display === 'block' ? 'none' : 'block';
@@ -1482,6 +1497,129 @@
     }
 
     // =========================================================================
+    // MÓDULO 6: TUTORIAL INTERACTIVO CON DRIVER.JS
+    // =========================================================================
+    function inicializarTutorialDriver() {
+        const tutorialVisto = Storage.get('tutorial_visto', false);
+        if (tutorialVisto) return;
+
+        // Inyectar CSS de driver.js
+        const cssLink = document.createElement('link');
+        cssLink.rel = 'stylesheet';
+        cssLink.href = 'https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.min.css';
+        document.head.appendChild(cssLink);
+
+        // Esperar a que driver.js esté disponible
+        const checkDriver = setInterval(() => {
+            if (typeof window.driver !== 'undefined') {
+                clearInterval(checkDriver);
+                mostrarTutorial();
+            }
+        }, 100);
+
+        // Timeout de seguridad (2 segundos)
+        setTimeout(() => clearInterval(checkDriver), 2000);
+    }
+
+    function mostrarTutorial() {
+        const driverInstance = new window.driver.Driver({
+            stagePadding: 10,
+            allowClose: true,
+            overlayClickNext: false,
+            showProgress: true,
+            progressText: 'Paso {{current}} de {{total}}'
+        });
+
+        const pasos = [
+            {
+                title: '🎯 Bienvenido a MediLab ERP Suite',
+                description: 'Esta es la herramienta de automatización para el sandbox MediLab ERP. Vamos a conocer todas sus funcionalidades.',
+                element: 'body'
+            },
+            {
+                title: '⚙️ Panel de Control Central',
+                description: 'Este panel central reúne todos los botones principales de la suite. Aquí puedes acceder rápidamente a todas las funciones.',
+                element: '#medilab-panel-central',
+                popover: { side: 'left', align: 'start' }
+            },
+            {
+                title: '🗑️ Módulo 1: Borrado por Lotes',
+                description: 'Elimina múltiples registros de forma masiva. Perfecto para limpiar datos de prueba en el grid.',
+                element: '#btn-eliminar-medilab',
+                popover: { side: 'left', align: 'start' }
+            },
+            {
+                title: '🔄 Módulo 2: Comparador de Paquetes',
+                description: 'Compara los exámenes de una orden con el catálogo de paquetes disponibles. Busca coincidencias y alternativas.',
+                element: '#btn-comparador-medilab',
+                popover: { side: 'left', align: 'start' }
+            },
+            {
+                title: '📞 Módulo 3: Registros de Llamadas',
+                description: 'Gestiona y sincroniza los registros de llamadas de clientes. Los datos se guardan localmente.',
+                element: '#btn-llamadas-medilab',
+                popover: { side: 'left', align: 'start' }
+            },
+            {
+                title: '🌙 Módulo 4: Modo Oscuro',
+                description: 'Activa el modo oscuro usando Dark Reader. Perfecto para trabajar en ambientes con poca luz.',
+                element: '#btn-dark-mode-medilab',
+                popover: { side: 'left', align: 'start' }
+            },
+            {
+                title: '⚙️ Menú de Configuración',
+                description: 'Accede a opciones adicionales como modo compacto. Haz clic en el ícono de engranaje para expandir el menú.',
+                element: '#btn-config-medilab',
+                popover: { side: 'left', align: 'start' }
+            },
+            {
+                title: '💡 Consejos de Uso',
+                description: 'Cada módulo se adapta automáticamente a la vista en que estés:\n\n' +
+                             '📋 Vista de Orden: Activa borrado y comparador\n' +
+                             '👤 Vista de Cliente: Muestra registros de llamadas\n' +
+                             '🏠 Otras vistas: Panel disponible pero con funciones limitadas',
+                element: 'body'
+            },
+            {
+                title: '🚀 ¡Listo para empezar!',
+                description: 'Ya conoces todas las funcionalidades. ¿Necesitas ayuda? Haz clic en el ícono de engranaje (⚙️) para más opciones.\n\n¡Que disfrutes usando MediLab ERP!',
+                element: '#medilab-panel-central',
+                popover: { side: 'left', align: 'start' }
+            }
+        ];
+
+        // Configurar pasos
+        pasos.forEach((paso) => {
+            const config = {
+                title: paso.title,
+                description: paso.description
+            };
+
+            if (paso.element !== 'body') {
+                config.element = paso.element;
+                if (paso.popover) {
+                    config.popover = paso.popover;
+                }
+            }
+
+            driverInstance.defineStep(config);
+        });
+
+        // Manejar cierre del tutorial
+        driverInstance.onDestroyed(() => {
+            Storage.set('tutorial_visto', true);
+        });
+
+        // Iniciar tutorial
+        driverInstance.start();
+    }
+
+    function reiniciarTutorial() {
+        Storage.set('tutorial_visto', false);
+        inicializarTutorialDriver();
+    }
+
+    // =========================================================================
     // ARRANQUE DE LA SUITE
     // =========================================================================
     onReady(() => {
@@ -1490,6 +1628,7 @@
         inicializarModuloComparador();
         inicializarModuloLlamadas();
         inicializarModuloModoOscuro();
+        inicializarTutorialDriver();
         window.dispatchEvent(new CustomEvent('medilab-suite-ready'));
     });
 })();

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es" class="h-100">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="mock-token-medilab-12345">
+    <title>MediLab ERP - Detalles del Cliente</title>
+    <link rel="icon" type="image/x-icon" href="../images/2.ico">
+    <link rel="stylesheet" href="../stylesheet.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="llamadas-manager.js"></script>
+</head>
+<body class="d-flex flex-column h-100 client-page">
+<!-- Navbar -->
+<header>
+    <nav class="navbar navbar-expand-md navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html">
+                <img width="38" height="38" src="../images/3.svg" alt="MediLab Logo" class="brand-logo">
+                <div class="brand-title-group">
+                    <span class="brand-title">MediLab</span>
+                    <span class="brand-tag">ERP</span>
+                </div>
+            </a>
+            <div class="navbar-actions ml-auto">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Sistema Online</span>
+                </div>
+                <div class="user-pill d-none d-sm-inline-flex">
+                    <span class="user-avatar-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <span class="user-email">operador@medilab.demo</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-shrink-0" role="main">
+    <div class="container-fluid px-3 px-md-4">
+        <!-- Barra superior de navegación y reinicio -->
+        <div class="client-top-bar">
+            <div class="client-top-bar-left">
+                <a href="../index.html" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-chevron-left"></i> Atrás
+                </a>
+                <nav class="client-breadcrumb" aria-label="Ruta de navegación">
+                    <a href="../index.html">Órdenes</a>
+                    <span class="breadcrumb-sep">/</span>
+                    <span class="breadcrumb-current">Cliente #174546</span>
+                </nav>
+            </div>
+            <div class="client-top-bar-actions">
+                <button type="button" id="btn-toggle-demo-suite" class="btn-demo-suite" onclick="toggleDemoSuite()" title="Activar los módulos de automatización directamente sin instalar Tampermonkey">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Activar Suite Demo</span>
+                </button>
+                <button type="button" class="btn-reset-demo" onclick="restablecerDatosPrueba()" title="Restablecer los registros de llamadas iniciales para repetir la demostración">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    <span>Reiniciar datos de prueba</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Client Header -->
+        <section class="client-header" aria-label="Resumen del Cliente">
+            <div class="client-header-main">
+                <h1 class="client-title">Detalle del Cliente</h1>
+                <p class="client-subtitle"><strong>JOSÉ RAMÍREZ A.</strong></p>
+            </div>
+            <div class="client-header-meta">
+                <span class="patient-id-badge">ID: 174546</span>
+                <span class="badge-status-sucursal">Paciente</span>
+                <span class="badge badge-success">Disponible</span>
+            </div>
+        </section>
+
+        <!-- Info Cards Grid -->
+        <section class="info-grid">
+            <!-- General Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i class="fas fa-id-card"></i>
+                    Información General
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Estado</span>
+                    <span class="badge badge-success">Disponible</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tipo</span>
+                    <span class="badge badge-info">Paciente</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tipo ID</span>
+                    <span class="badge badge-purple">CÉDULA</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">No. Identificación</span>
+                    <span class="info-value">174546</span>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i class="fas fa-user"></i>
+                    Datos Personales
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nombre</span>
+                    <span class="info-value">JOSÉ</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Apellido 1</span>
+                    <span class="info-value">RAMÍREZ</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Apellido 2</span>
+                    <span class="info-value">ARAYA</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Género</span>
+                    <span class="info-value">Masculino</span>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i class="fas fa-phone"></i>
+                    Contacto
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">jose.ramirez@correo.demo</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Celular</span>
+                    <span class="info-value">+506 8845-2190</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Teléfono</span>
+                    <span class="info-value">+506 2234-5678</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Dirección</span>
+                    <span class="info-value">San José, Costa Rica</span>
+                </div>
+            </div>
+
+            <!-- Date Information -->
+            <div class="info-card">
+                <div class="card-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Fechas
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Fecha Nacimiento</span>
+                    <span class="info-value">1984-05-12</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Edad</span>
+                    <span class="info-value">42 años</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Última Actualización</span>
+                    <span class="info-value">2026-10-19 02:16 PM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs Section -->
+        <section class="tabs-container">
+            <div class="tabs-header">
+                <button type="button" class="tab-button active" onclick="switchTab(event, 'tab-llamadas')">
+                    <i class="fas fa-phone"></i> Registros de Llamadas
+                </button>
+                <button type="button" class="tab-button" onclick="switchTab(event, 'tab-ordenes')">
+                    <i class="fas fa-list-check"></i> Órdenes
+                </button>
+            </div>
+
+            <!-- Tab: Registros de Llamadas -->
+            <div id="tab-llamadas" class="tab-content active">
+                <div class="tab-toolbar">
+                    <span class="table-title">Historial de Llamadas</span>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="agregarLlamada()">
+                        <i class="fas fa-plus"></i> Agregar Llamada
+                    </button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Motivo</th>
+                                <th>Usuario</th>
+                                <th>Comentarios</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-llamada-id="1">
+                                <td>2026-10-19 02:30 PM</td>
+                                <td><span class="badge badge-info">Seguimiento venta</span></td>
+                                <td><span class="user-cell-badge">USER</span></td>
+                                <td>Se confirmó el presupuesto de la orden #1788543 con 15 exámenes de laboratorio.</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="#" class="btn btn-primary btn-sm" onclick="verLlamada(1); return false;">
+                                            <i class="fas fa-eye"></i> Ver
+                                        </a>
+                                        <a href="#" class="btn btn-secondary btn-sm" onclick="editarLlamada(1); return false;">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </a>
+                                        <a href="#" class="btn btn-danger btn-sm" onclick="eliminarLlamada(1); return false;">
+                                            <i class="fas fa-trash"></i> Eliminar
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-llamada-id="2">
+                                <td>2026-10-19 05:45 PM</td>
+                                <td><span class="badge badge-info">Confirmación de cita</span></td>
+                                <td><span class="user-cell-badge">USER</span></td>
+                                <td>Paciente confirmó fecha para pago y toma de muestras del presupuesto #1788543.</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="#" class="btn btn-primary btn-sm" onclick="verLlamada(2); return false;">
+                                            <i class="fas fa-eye"></i> Ver
+                                        </a>
+                                        <a href="#" class="btn btn-secondary btn-sm" onclick="editarLlamada(2); return false;">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </a>
+                                        <a href="#" class="btn btn-danger btn-sm" onclick="eliminarLlamada(2); return false;">
+                                            <i class="fas fa-trash"></i> Eliminar
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Órdenes -->
+            <div id="tab-ordenes" class="tab-content">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID Orden</th>
+                                <th>Fecha de Recepción</th>
+                                <th>Estado</th>
+                                <th>Sucursal / Tipo</th>
+                                <th class="text-center">Pruebas</th>
+                                <th class="text-right">Total Estimado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="code-badge">#1788543</span></td>
+                                <td>2026-10-19 02:16 PM</td>
+                                <td><span class="badge badge-warning">Presupuesto</span></td>
+                                <td>Sucursal #1 &bull; Laboratorio</td>
+                                <td class="text-center"><span class="badge badge-purple">15 LÍNEAS</span></td>
+                                <td class="col-payable">&#8353; 242,484.32</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="../index.html" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-eye"></i> Ver orden
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer mt-auto py-3 text-center">
+    <div class="container">
+        &copy; 2026 MediLab ERP &bull; Entorno de Pruebas de Frontend y Automatización
+    </div>
+</footer>
+
+<!-- Modal: Agregar Llamada -->
+<div id="modalAgregarLlamada" class="modal-overlay">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h5><i class="fas fa-phone"></i> Agregar Llamada</h5>
+            <button type="button" class="modal-close" onclick="cerrarModal('modalAgregarLlamada')">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="formAgregarLlamada" onsubmit="event.preventDefault(); guardarLlamada();">
+                <div class="form-group">
+                    <label class="form-label">Fecha de Llamada</label>
+                    <input type="datetime-local" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Motivo de Llamada</label>
+                    <select class="form-control" required>
+                        <option value="">Seleccionar motivo...</option>
+                        <option value="Seguimiento venta">Seguimiento venta</option>
+                        <option value="Confirmación de cita">Confirmación de cita</option>
+                        <option value="Aclaración de dudas">Aclaración de dudas</option>
+                        <option value="Cobro">Cobro</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Comentarios</label>
+                    <textarea class="form-control" placeholder="Ingrese los detalles de la llamada..." required></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalAgregarLlamada')">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="guardarLlamada()">Guardar Llamada</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Ver Registro de Llamada -->
+<div id="modalVerLlamada" class="modal-overlay">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h5><i class="fas fa-phone"></i> Detalles de Llamada</h5>
+            <button class="modal-close" onclick="cerrarModal('modalVerLlamada')">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">Fecha</label>
+                <input type="text" class="form-control" id="verLlamadaFecha" disabled>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Motivo</label>
+                <input type="text" class="form-control" id="verLlamadaMotivo" disabled>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Usuario</label>
+                <input type="text" class="form-control" id="verLlamadaUsuario" disabled>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Comentarios</label>
+                <textarea class="form-control" id="verLlamadaComentarios" disabled></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="cerrarModal('modalVerLlamada')">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Editar Registro de Llamada -->
+<div id="modalEditarLlamada" class="modal-overlay">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h5><i class="fas fa-edit"></i> Editar Llamada</h5>
+            <button type="button" class="modal-close" onclick="cerrarModal('modalEditarLlamada')">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="formEditarLlamada" onsubmit="event.preventDefault(); guardarEdicionLlamada();">
+                <div class="form-group">
+                    <label class="form-label">Fecha de Llamada</label>
+                    <input type="datetime-local" class="form-control" id="editarLlamadaFecha" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Motivo de Llamada</label>
+                    <select class="form-control" id="editarLlamadaMotivo" required>
+                        <option value="">Seleccionar motivo...</option>
+                        <option value="Seguimiento venta">Seguimiento venta</option>
+                        <option value="Confirmación de cita">Confirmación de cita</option>
+                        <option value="Aclaración de dudas">Aclaración de dudas</option>
+                        <option value="Cobro">Cobro</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Comentarios</label>
+                    <textarea class="form-control" id="editarLlamadaComentarios" placeholder="Ingrese los detalles de la llamada..." required></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalEditarLlamada')">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="guardarEdicionLlamada()">Guardar Cambios</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(event, tabId) {
+        event.preventDefault();
+
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Show selected tab
+        document.getElementById(tabId).classList.add('active');
+
+        // Add active class to clicked button
+        event.target.closest('.tab-button').classList.add('active');
+    }
+
+    function abrirModal(modalId) {
+        document.getElementById(modalId).classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarModal(this.id);
+            }
+        });
+    });
+
+    // Log page load
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Página de Cliente cargada correctamente');
+        console.log('Cliente: JOSÉ RAMÍREZ A. (ID: 174546)');
+    });
+</script>
+<script src="../scripts/demo-loader.js"></script>
+</body>
+</html>
