@@ -1343,6 +1343,14 @@
             #tm-panel-grid-contenedor.modo-compacto button:not(#btn-tm-configuracion) span {
                 display: none !important;
             }
+
+            #btnReiniciarTutorial {
+                width: 100% !important;
+                height: auto !important;
+                min-width: auto !important;
+                padding: 6px 8px !important;
+                display: block !important;
+            }
         `;
         document.head.appendChild(estiloCSS);
 
@@ -1464,6 +1472,7 @@
 
         const btnReiniciarTutorial = document.createElement('button');
         btnReiniciarTutorial.type = 'button';
+        btnReiniciarTutorial.id = 'btnReiniciarTutorial';
         btnReiniciarTutorial.textContent = '📖 Ver Tutorial';
         btnReiniciarTutorial.style.cssText = 'width:100%; background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; border-radius:5px; padding:6px 8px; cursor:pointer; font-size:12px; font-weight:600; margin-top:6px;';
         btnReiniciarTutorial.addEventListener('click', () => {
@@ -1503,29 +1512,28 @@
         const tutorialVisto = Storage.get('tutorial_visto', false);
         if (tutorialVisto) return;
 
-        // Esperar a que driver.js esté disponible
+        // Esperar a que driver.js esté disponible y el panel esté en el DOM
         const checkDriver = setInterval(() => {
-            if (window.driver && typeof window.driver === 'function') {
+            if (window.driver && typeof window.driver === 'function' && document.getElementById('tm-panel-grid-contenedor')) {
                 clearInterval(checkDriver);
-                setTimeout(() => mostrarTutorial(), 500);
+                setTimeout(() => mostrarTutorial(), 1000);
             }
         }, 100);
 
-        // Timeout de seguridad (3 segundos)
-        setTimeout(() => clearInterval(checkDriver), 3000);
+        // Timeout de seguridad (5 segundos)
+        setTimeout(() => clearInterval(checkDriver), 5000);
     }
 
     function mostrarTutorial() {
         const pasos = [
             {
-                title: '🎯 Bienvenido a MediLab ERP Suite',
                 popover: {
                     title: '🎯 Bienvenido a MediLab ERP Suite',
                     description: 'Esta es la herramienta de automatización para el sandbox MediLab ERP. Vamos a conocer todas sus funcionalidades.'
                 }
             },
             {
-                element: '#medilab-panel-central',
+                element: '#tm-panel-grid-contenedor',
                 popover: {
                     title: '⚙️ Panel de Control Central',
                     description: 'Este panel central reúne todos los botones principales de la suite. Aquí puedes acceder rápidamente a todas las funciones.',
@@ -1533,7 +1541,7 @@
                 }
             },
             {
-                element: '#btn-eliminar-medilab',
+                element: '#btn-borrar-masivo-grid',
                 popover: {
                     title: '🗑️ Módulo 1: Borrado por Lotes',
                     description: 'Elimina múltiples registros de forma masiva. Perfecto para limpiar datos de prueba en el grid.',
@@ -1541,7 +1549,7 @@
                 }
             },
             {
-                element: '#btn-comparador-medilab',
+                element: '#btn-comparar-grid',
                 popover: {
                     title: '🔄 Módulo 2: Comparador de Paquetes',
                     description: 'Compara los exámenes de una orden con el catálogo de paquetes disponibles. Busca coincidencias y alternativas.',
@@ -1549,7 +1557,7 @@
                 }
             },
             {
-                element: '#btn-llamadas-medilab',
+                element: '#btn-ver-llamadas-grid',
                 popover: {
                     title: '📞 Módulo 3: Registros de Llamadas',
                     description: 'Gestiona y sincroniza los registros de llamadas de clientes. Los datos se guardan localmente.',
@@ -1557,7 +1565,7 @@
                 }
             },
             {
-                element: '#btn-dark-mode-medilab',
+                element: '#btn-toggle-oscuro-personalizado',
                 popover: {
                     title: '🌙 Módulo 4: Modo Oscuro',
                     description: 'Activa el modo oscuro usando Dark Reader. Perfecto para trabajar en ambientes con poca luz.',
@@ -1565,7 +1573,7 @@
                 }
             },
             {
-                element: '#btn-config-medilab',
+                element: '#btn-tm-configuracion',
                 popover: {
                     title: '⚙️ Menú de Configuración',
                     description: 'Accede a opciones adicionales como modo compacto. Haz clic en el ícono de engranaje para expandir el menú.',
@@ -1582,7 +1590,7 @@
                 }
             },
             {
-                element: '#medilab-panel-central',
+                element: '#tm-panel-grid-contenedor',
                 popover: {
                     title: '🚀 ¡Listo para empezar!',
                     description: 'Ya conoces todas las funcionalidades. ¿Necesitas ayuda? Haz clic en el ícono de engranaje (⚙️) para más opciones.\n¡Que disfrutes usando MediLab ERP!',
@@ -1602,19 +1610,17 @@
 
             driverObj.drive();
 
-            // Marcar tutorial como visto cuando se cierra o completa
             driverObj.on('destroy', () => {
                 Storage.set('tutorial_visto', true);
             });
         } catch (err) {
             console.error('Error al inicializar driver.js:', err);
-            console.log('window.driver:', window.driver);
         }
     }
 
     function reiniciarTutorial() {
         Storage.set('tutorial_visto', false);
-        inicializarTutorialDriver();
+        setTimeout(() => mostrarTutorial(), 300);
     }
 
     // =========================================================================
