@@ -1503,115 +1503,113 @@
         const tutorialVisto = Storage.get('tutorial_visto', false);
         if (tutorialVisto) return;
 
-        // Inyectar CSS de driver.js
-        const cssLink = document.createElement('link');
-        cssLink.rel = 'stylesheet';
-        cssLink.href = 'https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.min.css';
-        document.head.appendChild(cssLink);
-
         // Esperar a que driver.js esté disponible
         const checkDriver = setInterval(() => {
-            if (typeof window.driver !== 'undefined') {
+            if (window.driver && typeof window.driver === 'function') {
                 clearInterval(checkDriver);
-                mostrarTutorial();
+                setTimeout(() => mostrarTutorial(), 500);
             }
         }, 100);
 
-        // Timeout de seguridad (2 segundos)
-        setTimeout(() => clearInterval(checkDriver), 2000);
+        // Timeout de seguridad (3 segundos)
+        setTimeout(() => clearInterval(checkDriver), 3000);
     }
 
     function mostrarTutorial() {
-        const driverInstance = new window.driver.Driver({
-            stagePadding: 10,
-            allowClose: true,
-            overlayClickNext: false,
-            showProgress: true,
-            progressText: 'Paso {{current}} de {{total}}'
-        });
-
         const pasos = [
             {
                 title: '🎯 Bienvenido a MediLab ERP Suite',
-                description: 'Esta es la herramienta de automatización para el sandbox MediLab ERP. Vamos a conocer todas sus funcionalidades.',
-                element: 'body'
+                popover: {
+                    title: '🎯 Bienvenido a MediLab ERP Suite',
+                    description: 'Esta es la herramienta de automatización para el sandbox MediLab ERP. Vamos a conocer todas sus funcionalidades.'
+                }
             },
             {
-                title: '⚙️ Panel de Control Central',
-                description: 'Este panel central reúne todos los botones principales de la suite. Aquí puedes acceder rápidamente a todas las funciones.',
                 element: '#medilab-panel-central',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '⚙️ Panel de Control Central',
+                    description: 'Este panel central reúne todos los botones principales de la suite. Aquí puedes acceder rápidamente a todas las funciones.',
+                    side: 'left'
+                }
             },
             {
-                title: '🗑️ Módulo 1: Borrado por Lotes',
-                description: 'Elimina múltiples registros de forma masiva. Perfecto para limpiar datos de prueba en el grid.',
                 element: '#btn-eliminar-medilab',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '🗑️ Módulo 1: Borrado por Lotes',
+                    description: 'Elimina múltiples registros de forma masiva. Perfecto para limpiar datos de prueba en el grid.',
+                    side: 'left'
+                }
             },
             {
-                title: '🔄 Módulo 2: Comparador de Paquetes',
-                description: 'Compara los exámenes de una orden con el catálogo de paquetes disponibles. Busca coincidencias y alternativas.',
                 element: '#btn-comparador-medilab',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '🔄 Módulo 2: Comparador de Paquetes',
+                    description: 'Compara los exámenes de una orden con el catálogo de paquetes disponibles. Busca coincidencias y alternativas.',
+                    side: 'left'
+                }
             },
             {
-                title: '📞 Módulo 3: Registros de Llamadas',
-                description: 'Gestiona y sincroniza los registros de llamadas de clientes. Los datos se guardan localmente.',
                 element: '#btn-llamadas-medilab',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '📞 Módulo 3: Registros de Llamadas',
+                    description: 'Gestiona y sincroniza los registros de llamadas de clientes. Los datos se guardan localmente.',
+                    side: 'left'
+                }
             },
             {
-                title: '🌙 Módulo 4: Modo Oscuro',
-                description: 'Activa el modo oscuro usando Dark Reader. Perfecto para trabajar en ambientes con poca luz.',
                 element: '#btn-dark-mode-medilab',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '🌙 Módulo 4: Modo Oscuro',
+                    description: 'Activa el modo oscuro usando Dark Reader. Perfecto para trabajar en ambientes con poca luz.',
+                    side: 'left'
+                }
             },
             {
-                title: '⚙️ Menú de Configuración',
-                description: 'Accede a opciones adicionales como modo compacto. Haz clic en el ícono de engranaje para expandir el menú.',
                 element: '#btn-config-medilab',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '⚙️ Menú de Configuración',
+                    description: 'Accede a opciones adicionales como modo compacto. Haz clic en el ícono de engranaje para expandir el menú.',
+                    side: 'left'
+                }
             },
             {
-                title: '💡 Consejos de Uso',
-                description: 'Cada módulo se adapta automáticamente a la vista en que estés:\n\n' +
-                             '📋 Vista de Orden: Activa borrado y comparador\n' +
-                             '👤 Vista de Cliente: Muestra registros de llamadas\n' +
-                             '🏠 Otras vistas: Panel disponible pero con funciones limitadas',
-                element: 'body'
+                popover: {
+                    title: '💡 Consejos de Uso',
+                    description: 'Cada módulo se adapta automáticamente a la vista en que estés:\n' +
+                                 '📋 Vista de Orden: Activa borrado y comparador\n' +
+                                 '👤 Vista de Cliente: Muestra registros de llamadas\n' +
+                                 '🏠 Otras vistas: Panel disponible pero con funciones limitadas'
+                }
             },
             {
-                title: '🚀 ¡Listo para empezar!',
-                description: 'Ya conoces todas las funcionalidades. ¿Necesitas ayuda? Haz clic en el ícono de engranaje (⚙️) para más opciones.\n\n¡Que disfrutes usando MediLab ERP!',
                 element: '#medilab-panel-central',
-                popover: { side: 'left', align: 'start' }
+                popover: {
+                    title: '🚀 ¡Listo para empezar!',
+                    description: 'Ya conoces todas las funcionalidades. ¿Necesitas ayuda? Haz clic en el ícono de engranaje (⚙️) para más opciones.\n¡Que disfrutes usando MediLab ERP!',
+                    side: 'left'
+                }
             }
         ];
 
-        // Configurar pasos
-        pasos.forEach((paso) => {
-            const config = {
-                title: paso.title,
-                description: paso.description
-            };
+        try {
+            const driverObj = window.driver({
+                showProgress: true,
+                progressText: 'Paso {{current}} de {{total}}',
+                allowClose: true,
+                stagePadding: 10,
+                steps: pasos
+            });
 
-            if (paso.element !== 'body') {
-                config.element = paso.element;
-                if (paso.popover) {
-                    config.popover = paso.popover;
-                }
-            }
+            driverObj.drive();
 
-            driverInstance.defineStep(config);
-        });
-
-        // Manejar cierre del tutorial
-        driverInstance.onDestroyed(() => {
-            Storage.set('tutorial_visto', true);
-        });
-
-        // Iniciar tutorial
-        driverInstance.start();
+            // Marcar tutorial como visto cuando se cierra o completa
+            driverObj.on('destroy', () => {
+                Storage.set('tutorial_visto', true);
+            });
+        } catch (err) {
+            console.error('Error al inicializar driver.js:', err);
+            console.log('window.driver:', window.driver);
+        }
     }
 
     function reiniciarTutorial() {
