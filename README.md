@@ -40,7 +40,10 @@ Este repositorio simula dos flujos clave del ERP real para validar automatizacio
 │   ├── fonts/                    # Tipografías locales
 │   ├── images/                   # Favicon e ícono corporativo (2.ico, 3.svg)
 │   ├── scripts/
-│   │   └── mock_server.js        # Simulación de DELETE /order_items/* con sessionStorage
+│   │   ├── mock_server.js        # Simulación de DELETE /order_items/* con sessionStorage
+│   │   └── demo-loader.js        # Cargador del modo "Activar Suite Demo" sin Tampermonkey
+│   ├── userscripts/
+│   │   └── medilab-suite.user.js # Userscript unificado (Panel central, Borrado, Comparador, Llamadas y Dark Reader)
 │   └── pages/
 │       ├── cliente.html          # Ficha del cliente + CRUD de llamadas + pestaña de órdenes
 │       └── llamadas-manager.js   # Lógica CRUD de llamadas con persistencia en localStorage
@@ -55,6 +58,7 @@ Este repositorio simula dos flujos clave del ERP real para validar automatizacio
 | :--- | :--- | :--- | :--- |
 | **Orden / Pruebas** | `scripts/mock_server.js` | `sessionStorage` (`medilab_deleted_items`) | Intercepta peticiones a `/order_items/{id}` (150 ms de latencia), elimina filas y actualiza el contador `15 LÍNEAS`. |
 | **Registros de Llamadas** | `pages/llamadas-manager.js` | `localStorage` (`medilab_cliente_llamadas_174546`) | CRUD completo en cliente con modales de creación, detalle y edición, validación de campos y notificaciones toast. |
+| **Suite de Automatización** | `userscripts/medilab-suite.user.js` + `scripts/demo-loader.js` | `localStorage` (`medilab_demo_suite_enabled`, `medilab_suite_*`) | Inyecta el panel central de botones, borrado por lotes, comparador de paquetes (con catálogo demo MediLab), modales de llamadas sincronizados con `localStorage` y modo oscuro dinámico con motor Dark Reader. |
 | **Reinicio de Sandbox** | `restablecerDatosPrueba()` | `sessionStorage` / `localStorage` | Disponible en ambas páginas para volver al estado inicial sin limpiar caché manualmente. |
 
 ---
@@ -63,7 +67,16 @@ Este repositorio simula dos flujos clave del ERP real para validar automatizacio
 
 La aplicación está desplegada en GitHub Pages y disponible en:
 
-**→ [https://evar-7.github.io/medilab_erp/](https://evar-7.github.io/medilab_erp/)**
+* **Sandbox base:** [https://evar-7.github.io/medilab_erp/](https://evar-7.github.io/medilab_erp/)
+* **Probar Suite Demo sin instalar nada:** [https://evar-7.github.io/medilab_erp/?demo=1](https://evar-7.github.io/medilab_erp/?demo=1) *(también puedes activarla o desactivarla con el botón **Activar Suite Demo** en cualquier vista)*
+* **Instalar Userscript en Tampermonkey (1 clic):** [https://evar-7.github.io/medilab_erp/userscripts/medilab-suite.user.js](https://evar-7.github.io/medilab_erp/userscripts/medilab-suite.user.js)
+
+### Módulos incluidos en `medilab-suite.user.js`
+1. **Panel central de botones:** barra flotante contextual con menú de configuración (mostrar/ocultar botones y modo compacto solo íconos).
+2. **Borrado por lotes:** inyecta checkboxes por fila y selector maestro para eliminar pruebas en lotes contra `mock_server.js`.
+3. **Comparador de paquetes:** analiza las pruebas de la orden frente a un catálogo demo precargado de MediLab (y permite subir un `.json` personalizado).
+4. **Registros de llamadas:** modales flotantes para consultar, agregar, editar y eliminar llamadas del cliente sincronizados con `localStorage` entre `index.html` y `pages/cliente.html`.
+5. **Modo oscuro (Dark Reader):** alterna tema oscuro dinámico usando la librería oficial `darkreader` (`@require` en Tampermonkey y carga bajo demanda por CDN en el modo demo web), persistiendo la preferencia entre vistas.
 
 ---
 
