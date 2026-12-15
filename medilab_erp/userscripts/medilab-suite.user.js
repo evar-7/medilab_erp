@@ -449,68 +449,6 @@
         return examenesExtraidos;
     }
 
-    function mostrarSelectorCatalogoJson(callbackExito) {
-        const viejoModal = document.getElementById('modal-subir-json');
-        if (viejoModal) viejoModal.remove();
-
-        const modal = document.createElement('div');
-        modal.id = 'modal-subir-json';
-        modal.style.cssText = 'position:fixed; top:20px; right:20px; z-index:2147483647; padding:20px; background:#fff; border:2px solid #007bff; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,0.25); font-family:sans-serif; width:340px; color:#1e293b;';
-
-        modal.innerHTML = `
-            <h4 style="margin:0 0 8px 0; color:#007bff; font-size:15px;">📂 Cargar catálogo JSON (Comparador)</h4>
-            <p style="font-size:12.5px; color:#475569; margin:0 0 12px 0;">
-                Por defecto se usa el <b>catálogo demo de MediLab</b>. Puedes subir un archivo <code>.json</code> personalizado o restaurar el catálogo demo.
-            </p>
-            <input type="file" id="input-archivo-catalogo" accept=".json,application/json" style="margin-bottom:14px; width:100%; font-size:12.5px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <button type="button" id="btn-restaurar-demo-catalogo" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; padding:6px 10px; border-radius:5px; cursor:pointer; font-size:12px;">Usar demo</button>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" id="btn-cancelar-subida" style="background:#6c757d; color:#fff; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; font-size:12.5px;">Cancelar</button>
-                    <button type="button" id="btn-confirmar-subida" style="background:#28a745; color:#fff; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:12.5px;">Guardar</button>
-                </div>
-            </div>
-        `;
-
-        document.body.appendChild(modal);
-
-        document.getElementById('btn-cancelar-subida').addEventListener('click', () => modal.remove());
-
-        document.getElementById('btn-restaurar-demo-catalogo').addEventListener('click', () => {
-            Storage.set('bd_permanente', null);
-            modal.remove();
-            alert(`✅ Se restauró el catálogo demo de MediLab (${CATALOGO_DEMO_MEDILAB.length} paquetes).`);
-            if (typeof callbackExito === 'function') callbackExito(CATALOGO_DEMO_MEDILAB, true);
-        });
-
-        document.getElementById('btn-confirmar-subida').addEventListener('click', () => {
-            const fileInput = document.getElementById('input-archivo-catalogo');
-            const file = fileInput.files[0];
-
-            if (!file) {
-                alert('Por favor selecciona un archivo JSON primero.');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                try {
-                    const catalogo = JSON.parse(String(event.target.result || '').trim());
-                    if (!Array.isArray(catalogo)) {
-                        throw new Error('El archivo no es una lista válida de paquetes.');
-                    }
-                    Storage.set('bd_permanente', JSON.stringify(catalogo));
-                    modal.remove();
-                    alert(`✅ ¡Catálogo guardado con éxito! (${catalogo.length} paquetes cargados).`);
-                    if (typeof callbackExito === 'function') callbackExito(catalogo, false);
-                } catch (err) {
-                    console.error('Error al parsear JSON:', err);
-                    alert('⚠️ Error: El archivo seleccionado no es un JSON válido.');
-                }
-            };
-            reader.readAsText(file, 'UTF-8');
-        });
-    }
 
     function ejecutarMatching(examenesOrigen, catalogoPaquetes, esDemo) {
         const ranking = [];
@@ -649,8 +587,7 @@
         }
 
         html += `
-            <div style="margin-top:14px; padding-top:10px; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end;">
-                <button type="button" id="btn-cambiar-catalogo-comparador" style="background:#f8fafc; color:#0284c7; border:1px solid #bae6fd; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:600;">📂 Cargar JSON personalizado</button>
+            <div style="margin-top:14px; padding-top:10px; border-top:1px solid #e2e8f0;">
             </div>
         `;
 
@@ -658,12 +595,6 @@
         document.body.appendChild(panel);
 
         document.getElementById('cerrar-panel-comparador').addEventListener('click', () => panel.remove());
-        document.getElementById('btn-cambiar-catalogo-comparador').addEventListener('click', () => {
-            mostrarSelectorCatalogoJson(() => {
-                panel.remove();
-                ejecutarComparacionOrden();
-            });
-        });
     }
 
     function ejecutarComparacionOrden() {
@@ -685,7 +616,6 @@
     }
 
     function inicializarModuloComparador() {
-        registerMenuCommand('📂 Actualizar base de datos (Subir JSON)', () => mostrarSelectorCatalogoJson());
         window.addEventListener('tm-comparar', ejecutarComparacionOrden);
     }
 
@@ -1526,16 +1456,6 @@
         labelCompacto.appendChild(checkboxCompacto);
         labelCompacto.appendChild(document.createTextNode('Modo compacto (solo íconos)'));
         menuConfig.appendChild(labelCompacto);
-
-        const btnCatalogo = document.createElement('button');
-        btnCatalogo.type = 'button';
-        btnCatalogo.textContent = '📂 Cargar catálogo JSON';
-        btnCatalogo.style.cssText = 'margin-top:6px; width:100%; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; padding:6px 8px; cursor:pointer; font-size:12px; font-weight:600; box-shadow:none;';
-        btnCatalogo.addEventListener('click', () => {
-            menuConfig.style.display = 'none';
-            mostrarSelectorCatalogoJson();
-        });
-        menuConfig.appendChild(btnCatalogo);
 
         btnConfig.addEventListener('click', (e) => {
             e.stopPropagation();
