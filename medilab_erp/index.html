@@ -50,31 +50,27 @@
             <div class="demo-banner-content">
                 <div class="demo-banner-header">
                     <span class="demo-pill-badge">Demo</span>
-                    <h1 class="demo-banner-title">Userscript / Extensión de Borrado por Lotes Adaptativo</h1>
+                    <h1 class="demo-banner-title">Sandbox de Pruebas de Automatización ERP</h1>
                 </div>
                 <p class="demo-banner-desc">
-                    Inyecta selección múltiple, control de concurrencia y tolerancia a fallos sobre la interfaz original del ERP.
+                    Entorno de demostración para probar scripts y extension de automatización (Lab Suite) sobre la interfaz del ERP MediLab.
                 </p>
                 <div class="demo-feature-tags">
                     <span class="feature-tag">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        Concurrencia de 2 en 2
+                        Borrado por fila
                     </span>
                     <span class="feature-tag">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                        Prevención Anti-429 (Rate-limiting)
+                        Registros de llamadas
                     </span>
                     <span class="feature-tag">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        Delays adaptativos &amp; borrado reactivo
+                        Persistencia local
                     </span>
                 </div>
             </div>
             <div class="demo-banner-actions">
-                <button type="button" id="btn-toggle-demo-suite" class="btn-demo-suite" onclick="toggleDemoSuite()" title="Activar los módulos de automatización directamente sin instalar Tampermonkey">
-                    <i class="fas fa-play-circle"></i>
-                    <span>Activar Suite Demo</span>
-                </button>
                 <button type="button" class="btn-reset-demo" onclick="restablecerDatosPrueba()" title="Restablecer todas las filas para repetir la demostración">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="1 4 1 10 7 10"></polyline>
@@ -506,7 +502,6 @@
 </div>
 
 <script src="scripts/mock_server.js"></script>
-<script src="scripts/demo-loader.js"></script>
 <script>
     function abrirModalCliente() {
         const modal = document.getElementById('modalInfoCliente');
