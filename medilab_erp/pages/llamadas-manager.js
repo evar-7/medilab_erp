@@ -255,9 +255,9 @@ function agregarLlamada() {
     if (form) {
         form.reset();
         limpiarValidacionFormulario('formAgregarLlamada');
-        const fechaInput = form.querySelector('input[type="datetime-local"]');
+        const fechaInput = form.querySelector('input[type="text"]#agregarLlamadaFecha');
         if (fechaInput) {
-            fechaInput.value = obtenerFechaHoraActualLocal();
+            fechaInput.value = convertirFechaAlFormato2(obtenerFechaHoraActualLocal());
         }
     }
     abrirModal('modalAgregarLlamada');
@@ -283,9 +283,9 @@ function obtenerLlamadaDesdeParametro(idOFila) {
 }
 
 function guardarLlamada() {
-    const inputs = document.querySelectorAll('#formAgregarLlamada input, #formAgregarLlamada textarea, #formAgregarLlamada select');
+    const inputs = document.querySelectorAll('#formAgregarLlamada textarea, #formAgregarLlamada select');
     
-    // Validar
+    // Validar (sin incluir el campo de fecha que está deshabilitado)
     let valido = true;
     inputs.forEach(input => {
         if (!input.value.trim()) {
@@ -301,13 +301,13 @@ function guardarLlamada() {
         return;
     }
 
-    const fechaInput = document.querySelector('#formAgregarLlamada input[type="datetime-local"]');
-    const motivoInput = document.querySelector('#formAgregarLlamada select');
-    const comentariosInput = document.querySelector('#formAgregarLlamada textarea');
+    const fechaInput = document.querySelector('#formAgregarLlamada input[type="text"]#agregarLlamadaFecha');
+    const motivoInput = document.querySelector('#formAgregarLlamada select#agregarLlamadaMotivo');
+    const comentariosInput = document.querySelector('#formAgregarLlamada textarea#agregarLlamadaComentarios');
 
     try {
         llamadasManager.crear({
-            fecha: convertirFechaAlFormato2(fechaInput.value),
+            fecha: fechaInput.value,
             motivo: motivoInput.value,
             comentarios: comentariosInput.value.trim()
         });
@@ -342,7 +342,7 @@ function editarLlamada(idOFila) {
 
     if (llamada) {
         limpiarValidacionFormulario('formEditarLlamada');
-        document.getElementById('editarLlamadaFecha').value = convertirFechaAlFormato(llamada.fecha);
+        document.getElementById('editarLlamadaFecha').value = llamada.fecha;
         document.getElementById('editarLlamadaMotivo').value = llamada.motivo;
         document.getElementById('editarLlamadaComentarios').value = llamada.comentarios;
 
@@ -354,9 +354,9 @@ function editarLlamada(idOFila) {
 }
 
 function guardarEdicionLlamada() {
-    const inputs = document.querySelectorAll('#formEditarLlamada input, #formEditarLlamada textarea, #formEditarLlamada select');
+    const inputs = document.querySelectorAll('#formEditarLlamada textarea, #formEditarLlamada select');
     
-    // Validar
+    // Validar (sin incluir fecha que está deshabilitada)
     let valido = true;
     inputs.forEach(input => {
         if (!input.value.trim()) {
@@ -378,13 +378,11 @@ function guardarEdicionLlamada() {
         return;
     }
 
-    const fechaInput = document.querySelector('#formEditarLlamada input[type="datetime-local"]');
-    const motivoInput = document.querySelector('#formEditarLlamada select');
-    const comentariosInput = document.querySelector('#formEditarLlamada textarea');
+    const motivoInput = document.querySelector('#formEditarLlamada select#editarLlamadaMotivo');
+    const comentariosInput = document.querySelector('#formEditarLlamada textarea#editarLlamadaComentarios');
 
     try {
         llamadasManager.actualizar(id, {
-            fecha: convertirFechaAlFormato2(fechaInput.value),
             motivo: motivoInput.value,
             comentarios: comentariosInput.value
         });
