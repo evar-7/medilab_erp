@@ -46,6 +46,8 @@ class LlamadasManager {
      */
     guardarEnStorage() {
         localStorage.setItem(this.storageKey, JSON.stringify(this.llamadas));
+        // Invalidar caché usada por el módulo de registros de llamadas GRID
+        localStorage.removeItem('call_records_client_174546');
     }
 
     /**
