@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="csrf-token" content="mock-token-medilab-12345">
-    <title>MediLab ERP - Demo de Automatización por Lotes</title>
+    <title>MediLab ERP - Demo de Automatización</title>
     <link rel="icon" type="image/x-icon" href="images/2.ico">
     <link rel="stylesheet" href="stylesheet.css">
     <link rel="stylesheet" href="styles.css">
@@ -106,6 +106,7 @@
                     <div class="patient-name-wrapper">
                         <span class="patient-name">JOSÉ RAMÍREZ A.</span>
                         <span class="patient-id-badge">ID: 174546</span>
+                        <a href="/clients/174546" class="d-none" aria-hidden="true" tabindex="-1" data-client-id="174546">Cliente 174546</a>
                     </div>
                     <span class="patient-subtext">Muestra derivada de laboratorio</span>
                     <div class="patient-actions">
@@ -504,6 +505,8 @@
         </div>
     </div>
 </div>
+
+<div id="dialog"></div>
 
 <script src="scripts/mock_server.js"></script>
 <script>

@@ -1505,3 +1505,190 @@ main {
         width: 100%;
     }
 }
+
+/* ==========================================================
+   MODALES BOOTSTRAP COMPATIBLES (Scripts GRID / #dialog)
+   ========================================================== */
+body.modal-open {
+    overflow: hidden;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+    transition: opacity 0.15s linear;
+}
+
+.modal-backdrop.show {
+    opacity: 1;
+}
+
+.modal.fade {
+    opacity: 0;
+    transition: opacity 0.15s linear;
+}
+
+.modal.fade.show,
+.modal.show,
+.modal.in {
+    opacity: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+.modal .modal-dialog {
+    position: relative;
+    width: auto;
+    max-width: 560px;
+    margin: 1.75rem auto;
+    padding: 0 1rem;
+    pointer-events: none;
+}
+
+.modal .modal-dialog.modal-lg {
+    max-width: 860px;
+}
+
+.modal .modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #ffffff;
+    background-clip: padding-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 20px 45px rgba(15, 35, 52, 0.22);
+    overflow: hidden;
+}
+
+.modal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal .modal-header.bg-info {
+    background-color: #17a2b8 !important;
+    color: #ffffff !important;
+}
+
+.modal .modal-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.modal .modal-header .close {
+    padding: 0.2rem 0.5rem;
+    margin: -0.25rem -0.5rem -0.25rem auto;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.modal .modal-header .close:hover {
+    opacity: 1;
+}
+
+.modal .modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1.15rem 1.25rem;
+}
+
+.modal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+.modal .form-group {
+    margin-bottom: 1rem;
+}
+
+.modal .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.modal .form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #334155;
+    margin-bottom: 0.35rem;
+}
+
+.modal textarea.form-control {
+    height: auto;
+    min-height: 92px;
+    resize: vertical;
+}
+
+.text-white {
+    color: #ffffff !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.mr-1 {
+    margin-right: 0.25rem !important;
+}
+
+.alert {
+    position: relative;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 13.5px;
+}
+
+.alert-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
